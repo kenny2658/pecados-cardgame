@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retos Extremos 🔥 +18</title>
+    <style>
+        :root {
+            --bg-color: #05000a;
+            --neon-pink: #ff0055;
+            --neon-cyan: #00ffff;
+            --neon-purple: #9d4edd;
+            --card-width: 90vw;
+            --card-max-width: 330px;
+            --card-height: 440px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 50% 50%, #1a0033 0%, #05000a 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 30px 15px 80px 15px;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        header {
+            width: 100%;
+            max-width: var(--card-max-width);
+            margin: 15px auto 15px auto;
+            padding: 0 5px;
+        }
+
+        .neon-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            font-size: 1.8rem;
+            color: #ffffff;
+            text-transform: uppercase;
+            white-space: nowrap;
+            text-shadow: 0 0 5px #fff, 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink), 0 0 40px var(--neon-pink);
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 360px) {
+            .neon-title {
+                font-size: 1.4rem;
+                gap: 5px;
+            }
+        }
+
+        .subtitle {
+            font-family: 'Segoe UI', sans-serif;
+            color: #e0e0e0;
+            font-size: 0.9rem;
+            margin: 10px auto 0 auto;
+            font-weight: 700;
+            text-align: center;
+            max-width: 290px;
+            display: block;
+            text-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+        }
+
+        .card-container {
+            perspective: 1000px;
+            width: var(--card-width);
+            max-width: var(--card-max-width);
+            height: var(--card-height);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        /* Canvas transparente para renderizar las llamaradas de fuego real */
+        #fireCanvas {
+            position: absolute;
+            top: -60px;
+            left: -50px;
+            width: calc(100% + 100px);
+            height: calc(100% + 100px);
+            z-index: 20;
+            pointer-events: none;
+            mix-blend-mode: screen;
+        }
+
+        .card-float-wrapper {
+            width: 100%;
+            height: 100%;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .card-bounce {
+            animation: card-appear 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.2) forwards;
+        }
+
+        @keyframes card-appear {
+            0% {
+                transform: scale(0.6) rotate(-10deg);
+                opacity: 0.5;
+            }
+
+            70% {
+                transform: scale(1.05) rotate(3deg);
+            }
+
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1.2);
+            cursor: pointer;
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        /* --- ANIMACIÓN CRIMINAL DE QUEMADO --- */
+        .card.burning {
+            animation: burnDisintegrate 1.1s ease-in forwards;
+            pointer-events: none;
+        }
+
+        @keyframes burnDisintegrate {
+            0% {
+                filter: brightness(1) contrast(1);
+                clip-path: inset(0% 0% 0% 0%);
+            }
+
+            25% {
+                filter: brightness(1.4) sepia(0.3) saturate(2.5);
+            }
+
+            45% {
+                filter: brightness(0.2) contrast(2) grayscale(0.8);
+            }
+
+            100% {
+                transform: scale(0.85) translateY(-40px) rotate(-3deg);
+                filter: brightness(0) contrast(3);
+                clip-path: inset(100% 0% 0% 0%);
+                opacity: 0;
+            }
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .card-back {
+            background: linear-gradient(145deg, #0f001e, #000000);
+            border: 4px solid var(--neon-pink);
+            box-shadow: 0 0 30px var(--neon-pink), inset 0 0 15px rgba(255, 0, 85, 0.4);
+            justify-content: center;
+        }
+
+        .card-back .fire-icon {
+            font-size: 5.5rem;
+            margin-bottom: 15px;
+            animation: burn 0.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes burn {
+            from {
+                transform: scale(1);
+                filter: drop-shadow(0 0 10px var(--neon-pink));
+            }
+
+            to {
+                transform: scale(1.15);
+                filter: drop-shadow(0 0 30px var(--neon-pink));
+            }
+        }
+
+        .card-back .tap-text {
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            color: #ffffff;
+            font-weight: bold;
+            text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink);
+        }
+
+        .card-front {
+            background: #ffffff;
+            color: #000000;
+            transform: rotateY(180deg);
+            border: 6px solid #fff;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+        }
+
+        .card-front.hot {
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 25px rgba(255, 0, 85, 0.5);
+        }
+
+        .card-front.hot .badge {
+            background-color: var(--neon-pink);
+            color: white;
+            box-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        .card-front.confesion {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.5);
+        }
+
+        .card-front.confesion .badge {
+            background-color: var(--neon-cyan);
+            color: black;
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .card-front.orgy {
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 25px rgba(157, 78, 221, 0.5);
+        }
+
+        .card-front.orgy .badge {
+            background-color: var(--neon-purple);
+            color: white;
+            box-shadow: 0 0 10px var(--neon-purple);
+        }
+
+        .badge {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-weight: 900;
+        }
+
+        .card-text {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 800;
+            line-height: 1.4;
+            color: #111;
+            width: 100%;
+            height: 65%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 5px;
+            overflow-y: auto;
+        }
+
+        .card-footer {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.8rem;
+            color: #666;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .btn-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            gap: 15px;
+        }
+
+        .btn {
+            font-family: 'Impact', sans-serif;
+            background: linear-gradient(90deg, #ff0055, #ff5500);
+            color: white;
+            border: none;
+            width: 100%;
+            max-width: var(--card-max-width);
+            padding: 15px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 25px rgba(255, 85, 0, 0.5);
+            transition: 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .credits {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.75rem;
+            color: rgba(160, 160, 160, 0.4);
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-top: auto;
+            text-align: center;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="neon-title">🔥 RETOS EXTREMOS 🔥</div>
+        <p class="subtitle">Toca la carta. Cumples o te metes un shot.</p>
+    </header>
+
+    <div class="card-container" id="container">
+        <canvas id="fireCanvas"></canvas>
+
+        <div class="card-float-wrapper" id="floatWrapper">
+            <div class="card" id="card" onclick="flipCard()">
+                <div class="card-face card-back">
+                    <div class="fire-icon">😈</div>
+                    <div class="tap-text">PULSA PARA QUEMARTE</div>
+                </div>
+                <div class="card-face card-front" id="cardFront">
+                    <div class="badge" id="cardType">CATEGORÍA</div>
+                    <div class="card-text" id="cardText">Preparando el pecado...</div>
+                    <div class="card-footer">🔞 Solo mayores de edad</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="btn-container">
+        <button class="btn" onclick="triggerBurnEffect()">Siguiente Pecado ➡️</button>
+    </div>
+
+    <script>
+        const mazo = [
+            // --- 100 ORIGINALES ADAPTADOS ---
+            { tipo: "hot", texto: "Dale un beso francés apasionado de 10 segundos a la persona de este grupo que consideres que besa mejor." },
+            { tipo: "hot", texto: "Quítale la prenda superior a la persona de tu izquierda usando solo tus dientes." },
+            { tipo: "hot", texto: "Quítate una prenda con los dientes ayudado por la persona que tengas a tu izquierda." },
+            { tipo: "hot", texto: "Elige a alguien del grupo para que te desabroche el pantalón o falda usando únicamente una mano." },
+            { tipo: "hot", texto: "Susúrrale al oído a la persona frente a ti tu fantasía más sucia, detallando qué le harías en este instante." },
+            { tipo: "hot", texto: "Deja que la persona que elijas te muerda intensamente el cuello o te lama la oreja por 10 segundos." },
+            { tipo: "hot", texto: "Dale un masaje lento y muy atrevido en los muslos a la persona que elijas durante un minuto entero." },
+            { tipo: "hot", texto: "Pídele a la persona de tu izquierda que meta su mano por dentro de tu ropa interior durante 15 segundos." },
+            { tipo: "hot", texto: "Elige a alguien para lamer un shot de alcohol o un poco de leche condensada directo desde su ombligo o pecho." },
+            { tipo: "hot", texto: "Haz un 'lap dance' o baile erótico en el regazo de 30 segundos a la persona que esté directamente frente a ti." },
+            { tipo: "hot", texto: "Desabotona la ropa de la persona a tu derecha usando solo tus lips y quédate a centímetros de su boca." },
+            { tipo: "hot", texto: "Pasa tu lengua lentamente desde el lóbulo de la oreja hasta la clavícula de la persona que tengas más cerca." },
+            { tipo: "hot", texto: "Quédate en ropa interior durante las próximas tres rondas del juego o tómate tres shots seguidos." },
+            { tipo: "hot", texto: "Intercambia tu camisa o una prenda superior con la persona que elijas en este momento." },
+            { tipo: "hot", texto: "Recuéstate y deja que la persona que elijas se ponga encima tuyo, cuerpo a cuerpo, manteniendo contacto visual por 20 segundos." },
+            { tipo: "hot", texto: "Permite que la persona a tu derecha te dé un beso apasionado en el abdomen o el pecho sin interrupciones." },
+            { tipo: "hot", texto: "Hazle una confesión erótica directa a la persona de tu derecha sobre qué ropa íntima te gustaría verle puesta." },
+            { tipo: "hot", texto: "Muéstrale al grupo tu ropa interior de la manera más sugerente, hot y provocativa que puedas." },
+            { tipo: "hot", texto: "Dale un beso francés simulado o real en la boca a la persona que te parezca más sexy de este cuarto." },
+            { tipo: "hot", texto: "Deja que la persona de tu izquierda te meta los dedos en la boca de manera sensual mientras la miras fijo." },
+            { tipo: "hot", texto: "Dale un lengüetazo atrevido en el cuello a la persona que elijas y luego sopla suavemente." },
+            { tipo: "hot", texto: "Quítate dos prendas de vestir de inmediato o tómate un vaso completo de la bebida más fuerte." },
+            { tipo: "hot", texto: "Deja que la persona más alta del grupo te dé un azote firme en la retaguardia." },
+            { tipo: "hot", texto: "Pante de espaldas frente a alguien y perrea de forma intensa (twerking) durante 15 segundos rozando su cuerpo." },
+            { tipo: "hot", texto: "Pide que te venden los ojos. Otra persona te dará un beso en los labios y tienes que adivinar quién fue usando el tacto." },
+            { tipo: "hot", texto: "Dale un beso húmedo a la persona a tu derecha a solo un centímetro de la comisura de sus labios." },
+            { tipo: "hot", texto: "Elige a un participante para que te meta la mano por debajo de la camisa y te acaricie la espalda baja directo en la piel." },
+            { tipo: "hot", texto: "Quítate los calcetines utilizando únicamente tus dientes y luego colócalos sobre los muslos de la persona a tu lado." },
+            { tipo: "hot", texto: "Elige a alguien del grupo para morderle suavemente el labio inferior durante 5 segundos completos." },
+            { tipo: "hot", texto: "Camina de manera ultra sensual modelando en ropa interior de un extremo al otro del cuarto." },
+            { tipo: "hot", texto: "Permite que el grupo elija qué prenda debes quitarte en este preciso momento sin chistar." },
+            { tipo: "hot", texto: "Dale un beso de 5 segundos en los labios a la persona que esté sentada a tu izquierda." },
+            { tipo: "hot", texto: "Susúrrale al oído a la persona que te atrae del grupo la posición en la cama que más te vuelve loco/a." },
+            { tipo: "hot", texto: "Deja que alguien te desabroche el primer botón del pantalón usando únicamente sus pies." },
+            { tipo: "hot", texto: "Dale un beso en el cuello a la persona de tu derecha y deja una marca leve si el grupo lo exige." },
+            { tipo: "hot", texto: "Deja que la persona a tu izquierda te dibuje un corazón con el dedo en la espalda baja, directo en la piel." },
+            { tipo: "hot", texto: "Dale un beso en la mejilla muy lento y soplado a la persona que tengas directamente enfrente." },
+            { tipo: "hot", texto: "Quítate una prenda (que no sea calzado) y dásela a la persona de tu derecha para que la use el resto de la ronda." },
+            { tipo: "hot", texto: "Elige a alguien del grupo para que te dé tres palmadas ligeras y juguetonas donde prefiera." },
+            { tipo: "hot", texto: "Ponte frente a la persona que te parezca más atractiva y muerde tu propio labio inferior mirándola fijamente por 10 segundos." },
+            { tipo: "hot", texto: "Elige a alguien para que use su respiración caliente muy cerca de tu oreja por 10 segundos sin tocarte." },
+            { tipo: "hot", texto: "Susúrrale al oído a la persona que tienes a la derecha un secreto íntimo tuyo que nadie más en este cuarto sepa." },
+            { tipo: "hot", texto: "Permite que la persona que elijas te muerda suavemente el dedo índice durante 5 segundos." },
+            { tipo: "hot", texto: "Quítate un accesorio (reloj, anillo, cadena) usando únicamente tus labios y déjalo en el piso." },
+            { tipo: "hot", texto: "Hazle un piropo sumamente subido de tono y con doble sentido a la persona que esté sentada frente a ti." },
+            { tipo: "hot", texto: "Quédate a solo un centímetro de la boca de la persona que elijas, respirando juntos por 10 segundos sin besarse." },
+            { tipo: "hot", texto: "Quítate los zapatos y deja que la persona a tu izquierda te haga un breve masaje en la planta del pie." },
+            { tipo: "hot", texto: "Dale un beso suave y delicado en el párpado o la frente a la persona que consideres más tierna del grupo." },
+            { tipo: "hot", texto: "Acuéstate bocarriba y deja que la persona a tu izquierda se siente a horcajadas sobre ti durante 15 segundos sin besarse." },
+            { tipo: "hot", texto: "Quítate la camisa/blusa con los ojos vendados usando solo la ayuda del participante que esté frente a ti." },
+            { tipo: "hot", texto: "Dale tres besos tronados en la clavícula a la persona que tengas a la derecha." },
+            { tipo: "hot", texto: "Permite que la persona que consideres más atrevida te meta un hielo dentro de la camisa por la espalda." },
+            { tipo: "hot", texto: "Elige a alguien del grupo para pasar un pañuelo o prenda suave por todo su rostro y labios de manera ultra sensual." },
+            { tipo: "hot", texto: "Dale un tierno pero pícaro mordisco en el lóbulo de la oreja a la persona que elijas." },
+            { tipo: "hot", texto: "Deja que el participante a tu izquierda pase un dedo mojado por tus labios muy lentamente." },
+            { tipo: "hot", texto: "Desabrocha dos botones de tu camisa o baja el cierre de tu prenda y manténlo así durante las siguientes 3 rondas." },
+            { tipo: "hot", texto: "Elige a alguien para que apoye su cabeza en tu pecho mientras le acaricias el cabello lentamente por 30 segundos." },
+            { tipo: "hot", texto: "Quítate una prenda de vestir utilizando únicamente los pies y lánzasela a quien quieras." },
+            { tipo: "hot", texto: "Pega tu cuerpo espalda con espalda con la persona de tu derecha y hagan un movimiento sensual sincronizado por 15 segundos." },
+            { tipo: "hot", texto: "Abraza por la espalda a la persona que tengas enfrente y susúrrale algo caliente al oído." },
+            { tipo: "hot", texto: "Pídele a alguien del grupo que use su perfume directo en tu cuello y luego lo huela muy de cerca por 5 segundos." },
+            { tipo: "hot", texto: "Camina como modelo de pasarela erótica por todo el cuarto usando una prenda de otra persona en la cabeza." },
+            { tipo: "hot", texto: "Haz flexiones (lagartijas) sobre la persona que elijas, quedando a centímetros de su rostro en cada bajada (haz mínimo 5)." },
+            { tipo: "hot", texto: "Deja que te venden los ojos y que alguien te toque los labios con los dedos; tienes que adivinar quién es lamiendo sutilmente su dedo." },
+            { tipo: "hot", texto: "Pon tu mano firmemente sobre el muslo interno de la persona a tu izquierda y déjala ahí por toda la siguiente ronda." },
+            { tipo: "hot", texto: "Dale un beso francés simulado a un vaso con hielo de la forma más exagerada y caliente posible." },
+            { tipo: "hot", texto: "Ponte de rodillas frente a la persona que te guste del cuarto y mírale fijamente a los ojos de forma sugerente por 15 segundos." },
+            { tipo: "hot", texto: "Elige a un participante para que te trace una línea imaginaria con su lengua desde la barbilla hasta tu pecho." },
+            { tipo: "hot", texto: "Quítate el cinturón (si llevas) o una prenda superior y úsala para venderle los ojos a la persona a tu derecha de manera coqueta." },
+            { tipo: "hot", texto: "Dale un beso a la persona a tu derecha en la zona del cuerpo que ella elija (sin pasar los límites permitidos)." },
+            { tipo: "hot", texto: "Haz un gemido corto pero muy realista y sensual que deje a toda la habitación completamente en silencio." },
+            { tipo: "hot", texto: "Permite que la persona de tu izquierda te desabroche el calzado usando únicamente sus dientes." },
+            { tipo: "hot", texto: "Deja que el grupo entero elija a alguien para que te dé un masaje de hombros muy pegado a tu cuello durante un minuto." },
+            { tipo: "hot", texto: "Ponte de espaldas y permite que la persona a tu derecha te acaricie la cintura baja por encima de la ropa durante 20 segundos." },
+            { tipo: "hot", texto: "Dale un tierno y húmedo beso a la persona de tu izquierda en la palma de su mano, cerrando sus dedos después." },
+            { tipo: "hot", texto: "Simula una escena erótica de película de 15 segundos usando una almohada o cojín del cuarto." },
+            { tipo: "hot", texto: "Quédate a un centímetro de besar a la persona que tengas a la izquierda; la primera persona que ceda y beso o se mueva, toma un shot." },
+            { tipo: "hot", texto: "Elige a alguien del grupo para desabotonarle la camisa hasta la mitad usando solo una mano." },
+            { tipo: "hot", texto: "Pásale un hielo por el cuello a la persona de tu derecha hasta que el hielo se derrita por completo." },
+            { tipo: "hot", texto: "Siéntate en el suelo y deja que la persona que consideres más atractiva ponga sus pies sobre tus muslos." },
+            { tipo: "confesion", texto: "De los presentes, ¿con quién tendrías un encuentro de tres y quién sería la tercera persona invitada de esta habitación?" },
+            { tipo: "confesion", texto: "¿Cuál es el fetiche o fantasía más rara, sucia y prohibida que tienes y que casi nadie sabe? Detállala." },
+            { tipo: "confesion", texto: "¿Alguna vez has enviado o recibido fotos íntimas (nudes) de alguien en este cuarto o de un círculo cercano? Di quién." },
+            { tipo: "confesion", texto: "¿Cuál ha sido el lugar más público, arriesgado o extraño en el que has tenido relaciones sexuales?" },
+            { tipo: "confesion", texto: "Si pudieras pasar una noche entera a solas con alguien de esta habitación en un hotel de lujo, ¿a quién elegirías?" },
+            { tipo: "confesion", texto: "¿Has tenido alguna fantasía recurrent o sucia con algún conocido o pareja de alguien aquí presente?" },
+            { tipo: "confesion", texto: "¿Qué es lo primero en lo que te fijas físicamente cuando una persona te despierta un deseo puramente sexual?" },
+            { tipo: "confesion", texto: "¿Cuál ha sido tu peor o más vergonzosa experiencia en la cama? Da detalles explícitos." },
+            { tipo: "confesion", texto: "Confiesa el pensamiento más pecaminoso, caliente o pervertido que hayas tenido hoy desde que entraste aquí." },
+            { tipo: "confesion", texto: "¿Qué es lo que más te enciende al instante en una persona en el ámbito íntimo?" },
+            { tipo: "confesion", texto: "Hablemos claro: ¿Has fingido alguna vez un orgasmo de forma de acabar rápido? Cuenta cómo fue." },
+            { tipo: "confesion", texto: "Cuál ha sido tu récord máximo de tiempo o de rounds seguidos en una sola noche?" },
+            { tipo: "confesion", texto: "¿Te han descubierto alguna vez haciendo algo íntimo en pleno acto? ¿Quién te vio y qué pasó?" },
+            { tipo: "confesion", texto: "¿Has usado juguetes para adultos? Si tu respuesta es sí, cuenta cuál es tu favorito y cómo lo usas." },
+            { tipo: "confesion", texto: "¿Qué es algo que te mueres por probar en el sexo pero que todavía te da demasiada pena pedirle a una pareja?" },
+            { tipo: "confesion", texto: "¿Preferirías dominación completa o sumisión total en un encuentro íntimo salvaje? Explica tus razones." },
+            { tipo: "confesion", texto: "Dinos cuál ha sido el mensaje de texto o foto más obscena y subida de tono que has enviado por celular." },
+            { tipo: "confesion", texto: "¿Alguna vez has tenido una fuerte atracción física real por alguien de tu entorno social prohibido? Confiesa quién." },
+            { tipo: "confesion", texto: "Si te pagaran un millón de dólares por grabar un video íntimo explícito, ¿lo harías? ¿A quién de aquí pondrías de co-protagonista?" },
+            { tipo: "confesion", texto: "¿Alguna vez has husmeado el perfil de alguien en esta sala buscando fotos viejas en traje de baño para imaginar cosas?" },
+
+            // --- 100 CARTAS NUEVAS PICANTES ---
+            { tipo: "hot", texto: "Deja que la persona que elijas use sus labios para recorrer tu mandíbula sin llegar a darte un beso completo." },
+            { tipo: "hot", texto: "Quítate una prenda de ropa y deja que la persona de tu derecha decida quién del grupo debe ponérsela ahora mismo." },
+            { tipo: "hot", texto: "Saca la lengua y deja que el participante frente a ti ponga una gota de licor directamente sobre ella de forma muy provocativa." },
+            { tipo: "hot", texto: "Acaricia el cuello y el pecho de la persona a tu izquierda usando únicamente la punta de tus dedos con los ojos vendados." },
+            { tipo: "hot", texto: "Ponte detrás de alguien del grupo y susúrrale de la forma más roca y sexy posible qué ropa interior traes puesta." },
+            { tipo: "hot", texto: "Quítate la camisa o blusa y quédate así hasta que vuelva a salir otra carta de categoría RETO CALIENTE." },
+            { tipo: "hot", texto: "Elige a alguien para que te dé un mordisco firme pero con cuidado en el muslo por encima de la ropa." },
+            { tipo: "hot", texto: "Dale un beso apasionado de 5 segundos en la comisura de los labios a la persona que consideres el 'fruto prohibido' de la noche." },
+            { tipo: "hot", texto: "Pasa tus manos por debajo de la camisa de la persona frente a ti y dale un masaje en el abdomen por 20 segundos." },
+            { tipo: "hot", texto: "Muerde sensualmente una de las tiras de la prenda superior o el cuello de la camisa de la persona a tu izquierda." },
+            { tipo: "hot", texto: "Deja que la persona que consideres más salvaje del grupo te agarre firmemente del cabello y te incline la cabeza hacia atrás." },
+            { tipo: "hot", texto: "Siéntate sobre las piernas de la persona que tengas a la derecha y dale un beso soplado directamente en el lóbulo de la oreja." },
+            { tipo: "hot", texto: "Recorre con tu dedo índice los labios de la persona que te parezca más atractiva mientras la miras fijamente a los ojos." },
+            { tipo: "hot", texto: "Quítate los zapatos y calcetines, y usa tus pies para acariciar lentamente las piernas de la persona de enfrente por debajo de la mesa." },
+            { tipo: "hot", texto: "Haz un baile erótico corto (de espaldas o perreando) pegado a la persona que consideres más llamativa del grupo hoy." },
+            { tipo: "hot", texto: "Deja que el participante de tu izquierda te lame la barbilla y luego te la limpie sensualmente con sus propios labios." },
+            { tipo: "hot", texto: "Dale tres azotes bien marcados en la retaguardia a la persona del grupo que consideres que tiene más resistencia." },
+            { tipo: "hot", texto: "Desabrocha por completo tu pantalón o falda y manténlo abierto durante toda la siguiente ronda del juego." },
+            { tipo: "hot", texto: "Elige a alguien para simular una posición íntima salvaje durante 10 segundos por encima de la ropa frente a todos." },
+            { tipo: "hot", texto: "Deja que te venden los ojos y trata de adivinar a quién estás tocándole la retaguardia usando únicamente una mano." },
+            { tipo: "hot", texto: "Dale un beso francés súper húmedo a la persona que elijas, pero usando un hielo en la boca que pase entre ambos." },
+            { tipo: "hot", texto: "Acuéstate en el suelo y deja que alguien se pare a horcajadas sobre tu pecho mirándote de forma totalmente dominante." },
+            { tipo: "hot", texto: "Susúrrale a la persona de tu derecha la grosería o frase sucia que más te enciende escuchar en pleno acto." },
+            { tipo: "hot", texto: "Permite que la persona más alta del grupo te cargue estilo nupcial mientras te da un beso cerca de la boca." },
+            { tipo: "hot", texto: "Quítate dos prendas que no sean accesorios en este instante, o tómate dos shots seguidos sin respirar." },
+            { tipo: "hot", texto: "Pega tu pecho contra la espalda de la persona a tu izquierda y respira profundamente en su cuello tres veces." },
+            { tipo: "hot", texto: "Elige a alguien del grupo para pasar tu lengua por todo su antebrazo, desde la muñeca hasta el codo." },
+            { tipo: "hot", texto: "Camina en cuatro patas de forma súper erótica rodeando a la persona que consideres más difícil de conquistar del cuarto." },
+            { tipo: "hot", texto: "Deja que el participante de tu derecha meta su mano fría directamente por debajo de tu pantalón en la zona del muslo." },
+            { tipo: "hot", texto: "Ponte frente a un espejo (o usa la cámara de tu celular) y haz tu mejor cara de orgasmo para que todo el grupo la califique." },
+            { tipo: "hot", texto: "Dale un beso lento y muy húmedo en el ombligo a la persona que tengas directamente enfrente." },
+            { tipo: "hot", texto: "Deja que la persona que elijas use sus dedos para delinear tu silueta desde el pecho hasta las caderas directo en la piel." },
+            { tipo: "hot", texto: "Pide que te aten las manos a la espalda con una prenda por dos rondas, o tómate un shot doble de inmediato." },
+            { tipo: "hot", texto: "Dale un beso en la boca a la persona de tu izquierda y luego muerde su labio inferior por 3 segundos completos." },
+            { tipo: "hot", texto: "Quítate la prenda más grande que lleves puesta arriba y lánzasela en el cuerpo a la persona que te dé más morbo." },
+            { tipo: "confesion", texto: "¿Qué es lo primero que haces cuando te despiertas con ganas locas de tener intimidad pero estás completamente solo/a?" },
+            { tipo: "confesion", texto: "¿Cuál es tu opinión real sobre tragar o no ciertos fluidos de tu pareja? Confiésalo sin rodeos ni pena." },
+            { tipo: "confesion", texto: "¿Alguna vez has usado un baño público o ajeno para autocomplacerte rápido? Cuenta los motivos." },
+            { tipo: "confesion", texto: "¿Cuál es la diferencia de edad máxima que tolerarías en la cama solo por puro morbo físico?" },
+            { tipo: "confesion", texto: "¿Has provocado intencionalmente a alguien de este cuarto rozándolo o mirándolo con malicia hoy? Di a quién." },
+            { tipo: "confesion", texto: "¿Cuál ha sido la propuesta sexual más sucia, indecorosa o bizarra que te han hecho por redes sociales?" },
+            { tipo: "confesion", texto: "¿Con cuántas de las personas presentes en esta habitación pasarías una noche salvaje de pura pasión sin compromisos?" },
+            { tipo: "confesion", texto: "¿Alguna vez has tenido intimidad en una casa ajena estando los dueños en la habitación de al lado?" },
+            { tipo: "confesion", texto: "¿Si tuviéramos que revisar tu galería oculta del celular en este momento, ¿cuántos nudes tuyos encontraríamos?" },
+            { tipo: "confesion", texto: "¿Cuál ha sido el orgasmo más intenso y salvaje de tu vida? Describe dónde fue y por qué." },
+            { tipo: "confesion", texto: "¿Qué es algo que consideras una perversión total pero que secretamente te mueres por experimentar?" },
+            { tipo: "confesion", texto: "¿Has tenido alguna vez un accidente vergonzoso en pleno acto íntimo (como un sonido raro o un calambre)? Cuéntalo." },
+            { tipo: "confesion", texto: "¿A quién de este grupo besarías ahora mismo con lengua solo por curiosidad de saber cómo lo hace?" },
+            { tipo: "confesion", texto: "¿Cuál es el fetiche con los pies más loco que tienes o que estarías dispuesto a cumplirle a una pareja?" },
+            { tipo: "confesion", texto: "¿Alguna vez has estado con alguien solo porque su físico te parecía increíble, aunque su personalidad no te agradara?" },
+            { tipo: "confesion", texto: "¿Cuál ha sido el lugar más incómodo o doloroso donde intentaste tener relaciones pero fallaste en el intento?" },
+            { tipo: "confesion", texto: "Dinos la verdad: ¿Alguna vez has pagado o te han pagado de alguna forma por una interacción íntima?" },
+            { tipo: "confesion", texto: "¿Quién de este cuarto crees que es la persona más activa e insaciable cuando las luces se apagan?" },
+            { tipo: "confesion", texto: "¿Has fingido alguna vez que te gustaba un fetiche raro de tu pareja solo para que no se sintiera mal?" },
+            { tipo: "confesion", texto: "¿Cuál es la prenda de ropa interior más atrevida o transparente que posees actualmente?" },
+            { tipo: "confesion", texto: "¿Alguna vez has tenido una fuerte fantasía con dos personas a la vez que se conocen entre sí? Da detalles si aplica." },
+            { tipo: "confesion", texto: "¿Cuál es tu zona más sensible del cuerpo que te da miedo que te toquen porque sabes que te excitas al segundo?" },
+            { tipo: "confesion", texto: "¿Has enviado alguna vez contenido íntimo explícito por redes usando la opción de ver solo una vez?" },
+            { tipo: "confesion", texto: "Si pudieras hacer que alguien de esta sala se quitara una prenda ahora mismo con la mirada, ¿a quién elegirías?" },
+            { tipo: "confesion", texto: "¿Qué es el pensamiento más atrevido o sucio que te ha cruzado por la mente mientras estabas en una reunión seria?" },
+            { tipo: "confesion", texto: "¿Alguna vez has escuchado a otras personas teniendo relaciones de forma muy explícita? ¿Qué hiciste?" },
+            { tipo: "confesion", texto: "¿Cuál es el límite absoluto en la cama que jamás cruzarías, ni por todo el dinero del mundo?" },
+            { tipo: "confesion", texto: "Si tuvieras que elegir a una persona de este cuarto para crear contenido privado en plataformas, ¿quién sería la mejor opción?" },
+            { tipo: "confesion", texto: "¿Qué es lo más caliente que te han susurrado al oído durante el acto y que nunca has podido olvidar?" },
+            { tipo: "confesion", texto: "¿Alguna vez te has sentido atraído por un personaje de ficción de una manera puramente física?" },
+            { tipo: "orgy", texto: "¡REGLA EXTREMA! A partir de ahora y por tres rondas, cada vez que alguien tenga que responder una CONFESIÓN, debe hacerlo sentado en las piernas de la persona a su lado." },
+            { tipo: "orgy", texto: "¡VOTACIÓN PROHIBIDA! Al conteo de tres, todos apunten a la persona que consideren que tiene la boca más tentadora para un beso apasionado. Las dos personas más votadas se dan un 'pico'." },
+            { tipo: "orgy", texto: "¡CASTIGO KO! Las tres personas con la ropa más oscura deben ponerse en el centro y dejar que el resto del grupo decida quién les da un azote juguetón." },
+            { tipo: "orgy", texto: "¡MÁXIMO CONTROL! Elijan a alguien al azar en el grupo. Esa persona debe permitir que los participantes a sus lados le den un masaje intenso en el cuello y hombros al mismo tiempo por 30 segundos." },
+            { tipo: "orgy", texto: "¡CONFESIÓN MASIVA! Todos los presentes deben decir en voz alta cuál es la zona del cuerpo ajeno que más rápido les despierta los pensamientos más sucios." },
+            { tipo: "orgy", texto: "¡DUELO DE PERREO! Las dos personas que el grupo considere más atrevidas deben pasar al centro y hacer un duelo de twerking de 15 segundos cara a cara." },
+            { tipo: "orgy", texto: "¡TIEMPO FUERA! El grupo elige a una pareja. Ambos deben salir del cuarto a solas durante dos minutos enteros." },
+            { tipo: "orgy", texto: "¡VOTACIÓN OSCURA! Al conteo de tres, apunten a la persona que crean que oculta el fetiche más salvaje. Quien reciba más votos tiene que confesar uno o quitarse dos prendas." },
+            { tipo: "orgy", texto: "¡A OSCURAS! Se apagan por completo las luces del cuarto durante 30 segundos. Está permitido dar caricias o besos rápidos a ciegas, bajo su propio riesgo." },
+            { tipo: "orgy", texto: "¡CUMPLEN O SHOT! Todos los que lleven accesorios de metal (relojes, cadenas, anillos) deben quitárselos usando solo los dientes de otros participantes o beber." },
+            { tipo: "orgy", texto: "¡CADENA DE MORDISCOS! Dale un mordisco suave en el hombro a la persona de tu derecha, esta a la siguiente, y así hasta completar todo el círculo." },
+            { tipo: "orgy", texto: "¡INTERCAMBIO SALVAJE! Elijan parejas al azar. Deben intercambiar una prenda de vestir superior y usarla de la forma más sexy posible por 2 rondas." },
+            { tipo: "orgy", texto: "¡ALIANZA SUERTE! Elige un cómplice en el grupo. Si tú caes en un RETO CALIENTE en las próximas rondas, tu cómplice deberá hacer el reto contigo de forma obligatoria." },
+            { tipo: "orgy", texto: "¡VOTACIÓN DE CINTURA! A la de tres, apunten a la persona que consideren que tiene el mejor movimiento de caderas del cuarto. Quien gane debe demostrarlo por 10 segundos." },
+            { tipo: "orgy", texto: "¡BEBIDA CRUZADA! Todos los participantes buscan una pareja y deben tomar un trago directo del vaso del otro al mismo tiempo en una postura coqueta." },
+            { tipo: "orgy", texto: "¡DICTADURA DE COPAS! Las dos personas que tengan su vaso más lleno en este momento preparan un trago ultra fuerte y eligen a quién del grupo ponérselo de castigo." },
+            { tipo: "orgy", texto: "¡FUEGO EN EQUIPO! El grupo se divide a la mitad. Cada bando debe elegir a su representante más atrevido para que se den un beso con lengua de 5 segundos." },
+            { tipo: "orgy", texto: "¡VOTACIÓN AL DESNUDO! Al conteo de tres, todos apunten a quien crean que se ve mejor en ropa interior. Quien reciba más votos debe mostrar un tirante de su prenda." },
+            { tipo: "orgy", texto: "¡JUEGO SENSORIAL! Una persona se vende los ojos en el centro. Tres personas diferentes le darán un beso rápido en la mejilla; debe adivinar al menos una." },
+            { tipo: "orgy", texto: "¡MÁXIMA PROVOCACIÓN! Mitad del grupo se recuesta o sienta y la otra mitad debe pasar caminando sobre ellos de forma sexy (sin pisar)." },
+            { tipo: "orgy", texto: "¡MÁXIMA PROVOCACIÓN! El grupo elige a la persona más tímida. Todos deben rodearla y susurrarle frases calientes al oído al mismo tiempo por 15 segundos." },
+            { tipo: "orgy", texto: "¡VOTACIÓN DE MIRADAS! A la de tres, todos apunten a la persona que tenga la mirada más devoradora. Quien gane elige a quién darle un beso soplado." },
+            { tipo: "orgy", texto: "¡CASTIGO COLECTIVO! Todos los que tengan una relación sentimental actualmente se toman un shot doble por portarse mal hoy." },
+            { tipo: "orgy", texto: "¡CUMPLEN O ROPA! Todo el grupo debe quitarse un calcetín o zapato en este instante; la última persona en hacerlo debe quedarse en ropa interior la siguiente ronda." },
+            { tipo: "orgy", texto: "¡FUEGO TOTAL! Para cerrar con broche de oro esta ronda, las dos personas con los labios más llamativos del cuarto deben morder juntas un mismo hielo hasta derretirlo." },
+            { tipo: "orgy", texto: "¡DICTADURA FINAL! El dueño del lugar tiene derecho a obligar a dos participantes a darse un beso de 10 segundos." },
+            { tipo: "orgy", texto: "¡CONFESIÓN COMPARTIDA! Las dos personas que tengan la misma marca de celular deben confesar mutuamente cuál es su postura preferida en la intimidad." },
+            { tipo: "orgy", texto: "¡ALIANZA CALIENTE! Durante la próxima ronda entera, tú y la persona de tu izquierda deben responder y cumplir los retos hablando rozando sus labios." },
+            { tipo: "orgy", texto: "¡VOTACIÓN SUPREMA! Al conteo de tres, todos apunten a quien consideren el 'Pecador Mayor' de la noche. La persona elegida se toma un shot triple." },
+            { tipo: "orgy", texto: "¡ABRAZO CALIENTE! Todos los participantes se ponen de pie y se dan un fuerte abrazo masivo balanceándose de lado a lado sintiendo el contacto físico." }
+        ];
+
+        let cartasJugadas = [];
+        let isBurning = false;
+
+        const cardElement = document.getElementById('card');
+        const containerElement = document.getElementById('container');
+        const floatWrapper = document.getElementById('floatWrapper');
+        const cardFrontElement = document.getElementById('cardFront');
+        const cardTextElement = document.getElementById('cardText');
+        const cardTypeElement = document.getElementById('cardType');
+
+        // Motor de Fuego en Canvas
+        const canvas = document.getElementById('fireCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let fireAnimationId = null;
+        let fireActive = false;
+
+        function resizeCanvas() {
+            const rect = containerElement.getBoundingClientRect();
+            canvas.width = rect.width + 100;
+            canvas.height = rect.height + 120;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.vx = (Math.random() - 0.5) * 3;
+                this.vy = -Math.random() * 5 - 3; // Llamas rápidas (combustible)
+                this.alpha = 1;
+                this.size = Math.random() * 25 + 10;
+                this.decay = Math.random() * 0.04 + 0.02;
+
+                const r = Math.floor(Math.random() * 55) + 200;
+                const g = Math.floor(Math.random() * 140);
+                this.color = { r, g, b: 0 };
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+                if (this.size > 0.5) this.size -= 0.3;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.globalCompositeOperation = 'screen';
+
+                let gradient = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size);
+                gradient.addColorStop(0, 'rgba(255, 255, 255, 1)');
+                gradient.addColorStop(0.2, `rgba(${this.color.r}, ${this.color.g + 110}, 0, 1)`);
+                gradient.addColorStop(0.6, `rgba(${this.color.r}, ${this.color.g}, 0, 0.8)`);
+                gradient.addColorStop(1, 'rgba(255, 0, 0, 0)');
+
+                ctx.fillStyle = gradient;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function animateFire() {
+            if (!fireActive && particles.length === 0) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                cancelAnimationFrame(fireAnimationId);
+                return;
+            }
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (fireActive) {
+                const rect = cardElement.getBoundingClientRect();
+                const containerRect = containerElement.getBoundingClientRect();
+
+                const startXBase = (rect.left - containerRect.left) + 50;
+                const startYBase = (rect.top - containerRect.top) + 60 + rect.height;
+                const widthCard = rect.width;
+
+                // Oleada masiva de fuego desde el fondo de la carta
+                for (let i = 0; i < 10; i++) {
+                    let px = startXBase + Math.random() * widthCard;
+                    let py = startYBase - Math.random() * 25;
+                    particles.push(new Particle(px, py));
+                }
+            }
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                if (particles[i].alpha <= 0 || particles[i].size <= 0) {
+                    particles.splice(i, 1);
+                } else {
+                    particles[i].draw();
+                }
+            }
+
+            fireAnimationId = requestAnimationFrame(animateFire);
+        }
+
+        function flipCard() {
+            if (isBurning) return;
+            cardElement.classList.toggle('flipped');
+        }
+
+        // El detonador criminal del fuego
+        function triggerBurnEffect() {
+            if (isBurning) return;
+            isBurning = true;
+            fireActive = true;
+
+            resizeCanvas();
+            animateFire();
+
+            // Pausar balanceo flotante y meter la animación de desintegración
+            floatWrapper.style.animationPlayState = 'paused';
+            cardElement.classList.add('burning');
+
+            // Apagamos los inyectores de llamas un pelo antes de que termine la animación
+            setTimeout(() => {
+                fireActive = false;
+            }, 750);
+
+            // Cambiamos el contenido y reiniciamos el estado boca abajo
+            setTimeout(() => {
+                nextCard();
+            }, 1050);
+        }
+
+        function nextCard() {
+            floatWrapper.classList.remove('card-bounce');
+            void floatWrapper.offsetWidth; // Forzar reflow eléctrico
+
+            // ¡AQUÍ ESTÁ EL TRUCO! Quitamos la clase 'flipped' para asegurar que la nueva carta aparezca de espaldas (boca abajo)
+            cardElement.classList.remove('flipped');
+
+            // Cambiamos el texto y la categoría en secreto por detrás
+            cambiarContenido();
+
+            // Reseteamos las clases de fuego y reactivamos la flotación normal
+            cardElement.classList.remove('burning');
+            floatWrapper.style.animationPlayState = 'running';
+            floatWrapper.classList.add('card-bounce');
+
+            isBurning = false;
+        }
+
+        function cambiarContenido() {
+            if (cartasJugadas.length === mazo.length) {
+                cartasJugadas = [];
+                alert(`🚨 ¡Las ${mazo.length} cartas salvajes fueron jugadas! Reiniciando el infierno... 🔥`);
+            }
+
+            let indiceAleatorio;
+            do {
+                indiceAleatorio = Math.floor(Math.random() * mazo.length);
+            } while (cartasJugadas.includes(indiceAleatorio));
+
+            cartasJugadas.push(indiceAleatorio);
+            const cartaActual = mazo[indiceAleatorio];
+
+            cardFrontElement.className = "card-face card-front";
+            cardTextElement.innerText = cartaActual.texto;
+
+            if (cartaActual.tipo === "confesion") {
+                cardTypeElement.innerText = "💦 CONFESIÓN SUCIA";
+                cardFrontElement.classList.add("confesion");
+            } else if (cartaActual.tipo === "hot") {
+                cardTypeElement.innerText = "🌶️ RETO CALIENTE";
+                cardFrontElement.classList.add("hot");
+            } else if (cartaActual.tipo === "orgy") {
+                cardTypeElement.innerText = "😈 DESMADRE GRUPAL";
+                cardFrontElement.classList.add("orgy");
+            }
+        }
+
+        // Inicialización
+        cambiarContenido();
+    </script>
+</body>
+
+</html>
